@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw synthetic extracts loaded by src/generate_data.py
+    tables:
+      - name: patients
+      - name: encounters

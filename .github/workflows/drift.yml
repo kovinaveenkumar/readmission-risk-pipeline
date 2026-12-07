@@ -1,0 +1,25 @@
+name: scheduled-drift-check
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"   # Mondays 13:00 UTC
+  workflow_dispatch:
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Rebuild warehouse and score current data
+        run: ./run_pipeline.sh
+      - name: Fail the job if any feature drifted
+        run: python -m src.drift --db warehouse/readmission.duckdb --reference models/reference_features.csv --out reports/drift_report.json --fail-on-drift
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drift-report
+          path: reports/drift_report.json

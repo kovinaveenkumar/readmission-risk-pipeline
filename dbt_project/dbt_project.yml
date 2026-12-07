@@ -1,0 +1,16 @@
+name: readmission
+version: "1.0.0"
+config-version: 2
+
+profile: readmission
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+
+models:
+  readmission:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

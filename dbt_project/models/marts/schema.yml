@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: mart_readmission_features
+    description: One row per index encounter with model features and the 30-day readmission label.
+    columns:
+      - name: encounter_id
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        tests:
+          - not_null
+      - name: age
+        tests:
+          - not_null
+      - name: n_medications
+        tests:
+          - not_null
+      - name: length_of_stay_days
+        tests:
+          - not_null
+      - name: label
+        description: 1 if the patient was readmitted within 30 days of discharge.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+  - name: stg_encounters
+    columns:
+      - name: admission_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['emergency', 'elective']

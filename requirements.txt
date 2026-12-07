@@ -1,0 +1,13 @@
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+duckdb==2.0.1
+fastapi==0.165.2
+httpx==0.29.0
+joblib==1.6.0
+mlflow==3.18.0
+numpy==2.5.3
+pandas==3.0.5
+pydantic==2.13.5
+pytest==9.1.1
+scikit-learn==1.9.1
+uvicorn==0.54.0

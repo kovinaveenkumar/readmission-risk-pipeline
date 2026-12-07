@@ -1,0 +1,10 @@
+# Local profile: DuckDB file standing in for Snowflake.
+# To run on Snowflake, add a `type: snowflake` output (account, user, role, warehouse, database, schema)
+# and load credentials from env vars or a secrets manager, never from this file.
+readmission:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../warehouse/readmission.duckdb
+      threads: 4
